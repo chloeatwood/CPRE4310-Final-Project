@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CPRE4310-WiFi Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="portal-box">
+        <div class="signal-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 20.5C12.69 20.5 13.25 19.94 13.25 19.25C13.25 18.56 12.69 18 12 18C11.31 18 10.75 18.56 10.75 19.25C10.75 19.94 11.31 20.5 12 20.5Z" fill="currentColor"/>
+                <path d="M8.5 16.2C9.47 15.4 10.69 15 12 15C13.31 15 14.53 15.4 15.5 16.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <path class="wave-mid" d="M5.6 12.6C7.4 11 9.6 10.1 12 10.1C14.4 10.1 16.6 11 18.4 12.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <path class="wave-out" d="M2.8 9C5.6 6.6 8.7 5.3 12 5.3C15.3 5.3 18.4 6.6 21.2 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <div class="network-name">CPRE4310-WiFi</div>
+        <p class="subtitle">Sign in to connect to this network</p>
+
+        <div class="divider"></div>
+
+        {% if message %}
+            <div class="message {{ 'success' if success else 'error' }}">
+                {{ message }}
+            </div>
+        {% endif %}
+
+        <form action="/connect" method="POST">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Enter username" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter password" required>
+
+            <button type="submit">Connect</button>
+        </form>
+
+        <p class="footer-note">By connecting, you agree to the network's terms of use.</p>
+    </div>
+</body>
+</html>
