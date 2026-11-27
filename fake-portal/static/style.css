@@ -1,0 +1,177 @@
+:root {
+    --bg: #f5f4fb;
+    --card: #ffffff;
+    --purple: #6d28d9;
+    --purple-dark: #5b21b6;
+    --ink: #1e1b2e;
+    --muted: #64607a;
+    --border: #e7e4f4;
+    --success-bg: #ecfdf3;
+    --success-ink: #15803d;
+    --success-border: #bbf0cc;
+    --error-bg: #fef2f2;
+    --error-ink: #b91c1c;
+    --error-border: #f5c2c0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.portal-box {
+    background: var(--card);
+    padding: 36px 40px 32px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(109, 40, 217, 0.08), 0 2px 8px rgba(30, 27, 46, 0.06);
+    width: 320px;
+    text-align: center;
+}
+
+.signal-icon {
+    color: var(--purple);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: center;
+}
+
+.signal-icon .wave-mid {
+    opacity: 0.75;
+}
+
+.signal-icon .wave-out {
+    opacity: 0.45;
+}
+
+@keyframes pulse-wave {
+    0%, 100% { opacity: var(--base-opacity, 1); }
+    50% { opacity: 0.15; }
+}
+
+.signal-icon .wave-mid {
+    --base-opacity: 0.75;
+    animation: pulse-wave 2.4s ease-in-out infinite;
+}
+
+.signal-icon .wave-out {
+    --base-opacity: 0.45;
+    animation: pulse-wave 2.4s ease-in-out infinite 0.3s;
+}
+
+.network-name {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin: 6px 0 20px;
+    font-size: 13.5px;
+}
+
+.divider {
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+label {
+    font-size: 12.5px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: var(--ink);
+}
+
+input {
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #fbfaff;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--purple);
+    background: #ffffff;
+}
+
+input::placeholder {
+    color: #a7a3bc;
+}
+
+button {
+    background: var(--purple);
+    color: white;
+    border: none;
+    padding: 11px;
+    border-radius: 8px;
+    font-size: 14.5px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+button:hover {
+    background: var(--purple-dark);
+}
+
+.message {
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    text-align: left;
+}
+
+.message.success {
+    background: var(--success-bg);
+    color: var(--success-ink);
+    border: 1px solid var(--success-border);
+}
+
+.message.error {
+    background: var(--error-bg);
+    color: var(--error-ink);
+    border: 1px solid var(--error-border);
+}
+
+.footer-note {
+    font-size: 11px;
+    color: #9c98b0;
+    margin-top: 16px;
+}
+
+.lab-notice {
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0 0 16px;
+    padding: 8px;
+    border: 1px solid #e7e4f4;
+    border-radius: 8px;
+    color: #5b21b6;
+    background: #f5f4fb;
+    font-weight: 600;
+}
+input[readonly] { cursor: default; }
