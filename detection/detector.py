@@ -20,10 +20,13 @@ class PortalCheck:
     warnings: tuple[str, ...]
 
 
-# Trusted local test hostnames; ports distinguish the two local apps.
-# Port 5000 is the legitimate app; port 5001 is the simulated fake portal.
+# The legitimate portal uses port 5000 for the HTTP baseline and 8443 for HTTPS.
 TRUSTED_HOSTNAMES = frozenset({"127.0.0.1", "localhost"})
-TRUSTED_PORTAL_ORIGINS = frozenset({("http", "127.0.0.1", 5000), ("http", "localhost", 5000)})
+TRUSTED_PORTAL_ORIGINS = frozenset(
+    (scheme, hostname, port)
+    for hostname in TRUSTED_HOSTNAMES
+    for scheme, port in (("http", 5000), ("https", 8443))
+)
 
 
 def check_portal(url: str) -> PortalCheck:
@@ -50,15 +53,11 @@ def check_portal(url: str) -> PortalCheck:
 
         if scheme == "http":
             warnings.append("Insecure HTTP: submitted data is not encrypted in transit.")
-        elif scheme == "https":
-            # HTTPS encrypts traffic; users should still verify the certificate.
-            warnings.append("HTTPS is in use; verify the certificate and hostname in the browser.")
-
         effective_port = port if port is not None else (443 if scheme == "https" else 80)
         # both local apps share a hostname, so compare scheme, host, and port.
         origin_trusted = bool(hostname and scheme and (scheme, hostname, effective_port) in TRUSTED_PORTAL_ORIGINS)
         if hostname and scheme and not origin_trusted:
-            warnings.append("Origin does not match the configured legitimate test portal (HTTP on port 5000).")
+            warnings.append("Origin does not match a configured legitimate test portal.")
     else:
         effective_port = None
         origin_trusted = False
@@ -82,7 +81,7 @@ def print_report(result: PortalCheck) -> None:
     print(f"Hostname: {result.hostname or 'unavailable'} ({'trusted' if result.trusted_hostname else 'UNTRUSTED'})")
     print(f"Origin: {result.scheme or 'unknown'}://{result.hostname or 'unknown'}:{result.port or 'unknown'} "
           f"({'trusted test portal' if result.trusted_origin else 'NOT the trusted test portal'})")
-    print(f"Transport: {'HTTPS' if result.secure_transport else 'NOT HTTPS'}")
+    print(f"Transport: {'HTTPS requested (certificate not checked)' if result.secure_transport else 'NOT HTTPS'}")
     if result.warnings:
         for warning in result.warnings:
             print(f"WARNING: {warning}")
@@ -93,11 +92,16 @@ def print_report(result: PortalCheck) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Check a captive portal URL; does not connect to it.")
     parser.add_argument("url", nargs="?", help="Portal URL, e.g. http://127.0.0.1:5000")
-    parser.add_argument("--demo", action="store_true", help="check local portals on ports 5000 and 5001")
+    parser.add_argument("--demo", action="store_true", help="compare the configured HTTP and HTTPS origins")
     args = parser.parse_args()
 
     if args.demo:
-        urls = ["http://127.0.0.1:5000", "http://127.0.0.1:5001"]
+        urls = [
+            "http://127.0.0.1:5000",
+            "http://127.0.0.1:5001",
+            "https://127.0.0.1:8443",
+            "https://unrecognized.test:8443",
+        ]
     elif args.url:
         urls = [args.url]
     else:
